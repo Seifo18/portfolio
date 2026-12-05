@@ -1,0 +1,77 @@
+/* Outfit must be the VERY first line of this file (an @import has to come before everything else) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Figma "Web Developer Portfolio Hero" theme.
+   Paste into your global CSS (replaces the old glass-card / glass-subcard / btn-neon rules). */
+
+:root {
+  --accent: #fc530a;   /* orange: primary buttons, highlights */
+  --gold: #c68313;     /* gold: active nav link, resume button */
+}
+
+html { scroll-behavior: smooth; background: #000; }
+
+body {
+  font-family: "Outfit", system-ui, sans-serif;
+  color: #fff;
+  background: transparent; /* the orange gradient + lightning live in <Background /> */
+}
+
+/* Large frosted-glass card (Figma testimonial card) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
+  border-radius: 40px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Nested card */
+.glass-subcard {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  border-radius: 28px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Primary pill button ("Hire me") */
+.btn-neon {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--accent); color: #fff;
+  border-radius: 9999px; font-weight: 300;
+  transition: filter 0.2s, transform 0.2s;
+}
+.btn-neon:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.btn-neon:focus-visible, .btn-neon-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Outlined pill button (round mail button) */
+.btn-neon-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1); color: #fff;
+  border: 2px solid #fff; border-radius: 9999px;
+  transition: background 0.2s;
+}
+.btn-neon-ghost:hover { background: rgba(255, 255, 255, 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn-neon, .btn-neon-ghost { transition: none; }
+}
+
+/* The hero spans the full screen width (100vw), so never allow sideways scrolling */
+html, body { overflow-x: clip; }
+
+/* The site-wide background (<Background />) is painted BEHIND the page, so the page
+   wrappers must not have their own solid colour (e.g. bg-obsidian on <body> or in App). */
+body, #root, #root > div {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Always use Outfit, even if a wrapper in the app sets font-sans / another font */
+#root, #root * { font-family: "Outfit", system-ui, sans-serif; }
