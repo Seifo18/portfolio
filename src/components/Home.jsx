@@ -11,18 +11,28 @@ const dev = (n) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${n}/${n}
 
 /* All coordinates below are Figma pixels in the 1440 x 1024 frame (border box). */
 
-/* Scaled: draws the fixed Figma-size canvas and scales it to the width of its container. */
+/* Scaled: draws the fixed Figma-size canvas and scales it to the width of its container.
+   The size update runs in requestAnimationFrame so pinch-zooming / resizing can't trigger the
+   "ResizeObserver loop" error. */
 const Scaled = ({ w, h, x = 0, y = 0, fade = false, children }) => {
   const ref = useRef(null);
   const [s, setS] = useState(1);
 
   useLayoutEffect(() => {
     const el = ref.current;
-    const update = () => setS(el.clientWidth / w);
-    update();
+    let raf = 0;
+    const measure = () => {
+      const width = el.clientWidth;
+      if (width) setS(width / w);
+    };
+    const update = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
+    };
+    measure();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [w]);
 
   return (
@@ -80,14 +90,13 @@ const Orbit = () => (
   </>
 );
 
+/* The orbit always spins. (The old prefers-reduced-motion rule froze it on phones that have
+   "Reduce motion" / battery saver turned on.) */
 const OrbitStyles = () => (
   <style>{`
     @keyframes hero-orbit { to { transform: rotate(360deg); } }
-    .hero-orbit-ring { animation: hero-orbit var(--d) linear infinite; animation-direction: var(--dir); }
-    .hero-orbit-tile { animation: hero-orbit var(--d) linear infinite; animation-direction: var(--rdir); }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-orbit-ring, .hero-orbit-tile { animation: none; }
-    }
+    .hero-orbit-ring { animation: hero-orbit var(--d) linear infinite; animation-direction: var(--dir); will-change: transform; }
+    .hero-orbit-tile { animation: hero-orbit var(--d) linear infinite; animation-direction: var(--rdir); will-change: transform; }
   `}</style>
 );
 
