@@ -3,7 +3,7 @@ import Profilepic from '../assets/emojiPfp.png';
 import boltLeft from '../assets/image1.png';   // left lightning
 import boltRight from '../assets/image.png';   // right lightning
 import Bolt from './Bolt';
-import Background from './Background';
+import Background from './background';
 import { Mail } from 'lucide-react';
 
 const EMAIL = 'sksoliman18@gmail.com';
